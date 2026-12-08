@@ -1,1 +1,15 @@
 
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cleopatrafood",
+  "main": "index.js",
+  "compatibility_date": "2026-12-08",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cleopatrafood-db",
+      "database_id": "05dd10b9-e7cd-40e4-a86c-10926a797b24"
+    }
+  ]
+}
+
