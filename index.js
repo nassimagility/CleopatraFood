@@ -146,12 +146,23 @@ export default {
           }, 400);
         }
 
+       
         // Vérifier les articles et calculer les prix depuis D1.
-        const quantites = new Map();
+        // Chaque ligne reste indépendante pour préserver le choix de viande.
+        const lignes = [];
+        let totalProduits = 0;
+
+        const viandesAutorisees = [
+          "دجاج",
+          "لحم مفروم",
+          "كبدة",
+          "مرقاز"
+        ];
 
         for (const article of articles) {
           const produitId = Number(article.produitId);
           const quantite = Number(article.quantite);
+          const viande = String(article.viande || "").trim();
 
           if (
             !Number.isInteger(produitId) ||
@@ -166,20 +177,13 @@ export default {
             }, 400);
           }
 
-          quantites.set(
-            produitId,
-            (quantites.get(produitId) || 0) + quantite
-          );
-        }
-
-        const lignes = [];
-        let totalProduits = 0;
-
-        for (const [produitId, quantite] of quantites) {
-          if (quantite > 50) {
+          if (
+            viande &&
+            !viandesAutorisees.includes(viande)
+          ) {
             return json({
               success: false,
-              message: "Quantité maximale dépassée."
+              message: "Choix de viande invalide."
             }, 400);
           }
 
@@ -199,9 +203,13 @@ export default {
           const prix = Number(produit.Prix);
           const total = prix * quantite;
 
+          const nomProduit = viande
+            ? `${produit.NomAr} - ${viande}`
+            : produit.NomAr;
+
           lignes.push({
             produitId: produit.Id,
-            nom: produit.NomAr,
+            nom: nomProduit,
             prix,
             quantite,
             total
@@ -209,6 +217,7 @@ export default {
 
           totalProduits += total;
         }
+
 
         // Vérifier la zone de livraison et son tarif.
         const quartier = String(client.quartier).trim();
