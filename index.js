@@ -69,9 +69,12 @@ export default {
             P.CategorieId,
             P.NomAr,
             P.NomFr,
-            P.Description,
-            P.Prix,
-            P.ImageUrl,
+           P.Description,
+P.Prix,
+P.PrixM,
+P.PrixL,
+P.PrixXL,
+P.ImageUrl,
             P.Disponible,
             C.NomAr AS CategorieNomAr
           FROM Produits P
