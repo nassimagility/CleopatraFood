@@ -190,11 +190,11 @@ P.ImageUrl,
             }, 400);
           }
 
-          const produit = await env.DB.prepare(`
-            SELECT Id, NomAr, Prix
-            FROM Produits
-            WHERE Id = ? AND Disponible = 1
-          `).bind(produitId).first();
+         const produit = await env.DB.prepare(`
+    SELECT Id, NomAr, Prix, PrixM, PrixL, PrixXL
+    FROM Produits
+    WHERE Id = ? AND Disponible = 1
+`).bind(produitId).first();
 
           if (!produit) {
             return json({
@@ -203,12 +203,43 @@ P.ImageUrl,
             }, 400);
           }
 
-          const prix = Number(produit.Prix);
-          const total = prix * quantite;
+          const taille = String(article.taille || "").trim().toUpperCase();
 
-          const nomProduit = viande
-            ? `${produit.NomAr} - ${viande}`
-            : produit.NomAr;
+let prix;
+
+if (taille === "M") {
+    prix = Number(produit.PrixM);
+} else if (taille === "L") {
+    prix = Number(produit.PrixL);
+} else if (taille === "XL") {
+    prix = Number(produit.PrixXL);
+} else if (!taille) {
+    prix = Number(produit.Prix);
+} else {
+    return json({
+        success: false,
+        message: "Taille invalide."
+    }, 400);
+}
+
+if (!Number.isFinite(prix) || prix <= 0) {
+    return json({
+        success: false,
+        message: "Prix indisponible pour la taille choisie."
+    }, 400);
+}
+
+const total = prix * quantite;
+
+let nomProduit = produit.NomAr;
+
+if (taille) {
+    nomProduit += ` - ${taille}`;
+}
+
+if (viande) {
+    nomProduit += ` - ${viande}`;
+}
 
           lignes.push({
             produitId: produit.Id,
