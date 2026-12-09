@@ -204,6 +204,12 @@ P.ImageUrl,
           }
 
           const taille = String(article.taille || "").trim().toUpperCase();
+          if (taille && !["M", "L", "XL"].includes(taille)) {
+    return json({
+        success: false,
+        message: "Taille invalide."
+    }, 400);
+}
 
 let prix;
 
