@@ -81,7 +81,10 @@ th{color:#777;font-size:12px}
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
   <button id="soundToggle" class="secondary">Activer le son</button>
-  <button id="refresh">Actualiser</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button id="soundToggle" class="secondary">Activer le son</button>
+    <button id="refresh">Actualiser</button>
+</div>
 </div>
     </div>
 
