@@ -259,25 +259,17 @@ if (viande) {
         }
 
 
-        // Vérifier la zone de livraison et son tarif.
-        const quartier = String(client.quartier).trim();
+        
+// Les frais de livraison seront confirmés par le restaurant.
+const quartier = String(client.quartier).trim();
 
-        const zone = await env.DB.prepare(`
-          SELECT Id, Nom, FraisLivraison
-          FROM ZonesLivraison
-          WHERE Actif = 1 AND LOWER(TRIM(Nom)) = LOWER(TRIM(?))
-          LIMIT 1
-        `).bind(quartier).first();
+const fraisLivraison = 0;
+const totalCommande = totalProduits;
 
-        if (!zone) {
-          return json({
-            success: false,
-            message: "Zone de livraison non configurée. Contactez le restaurant."
-          }, 400);
-        }
-
-        const fraisLivraison = Number(zone.FraisLivraison);
-        const totalCommande = totalProduits + fraisLivraison;
+const notesCommande = [
+  notes,
+  "Frais de livraison à confirmer par le restaurant."
+].filter(Boolean).join("\n");
 
         // Enregistrer le client.
         const clientResult = await env.DB.prepare(`
