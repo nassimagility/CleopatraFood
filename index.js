@@ -232,6 +232,8 @@ let adminToken = "";
 let selectedOrderId = null;
 let currentOrder = null;
 
+let knownOrderIds = null;
+let pollingTimer = null;
 const apiBase = window.location.origin;
 
 function money(value) {
