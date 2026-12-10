@@ -320,6 +320,12 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
 });
 function logout() {
   adminToken = "";
+  if (pollingTimer) {
+  clearInterval(pollingTimer);
+  pollingTimer = null;
+}
+
+knownOrderIds = null;
   selectedOrderId = null;
   currentOrder = null;
 
