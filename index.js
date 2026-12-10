@@ -196,13 +196,9 @@ function safe(value) {
 
 function message(id, text, type) {
   const element = document.getElementById(id);
-  function message(id, text, type) {
-  const element = document.getElementById(id);
   element.textContent = text;
   element.className = "message " + (type || "");
 }
-}
-
 async function api(path, options = {}) {
   const headers = {
     ...(options.headers || {}),
