@@ -327,6 +327,22 @@ async function loadOrders() {
   try {
     const result = await api("/api/admin/commandes");
     const orders = result.commandes || [];
+// Détecter les nouvelles commandes
+const currentIds = new Set(orders.map(o => Number(o.Id)));
+
+if (knownOrderIds !== null) {
+  const nouvelleCommande = orders.some(
+    o => !knownOrderIds.has(Number(o.Id))
+  );
+
+  if (nouvelleCommande) {
+    jouerSon();
+  }
+}
+
+// Mémoriser les commandes déjà connues
+knownOrderIds = currentIds;
+    
 
     document.getElementById("countAll").textContent = orders.length;
     document.getElementById("countNew").textContent =
