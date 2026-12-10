@@ -326,14 +326,15 @@ const commandeId = commandeResult.meta.last_row_id;
         await env.DB.batch(detailStatements);
 
         return json({
-          success: true,
-          message: "Commande enregistrée avec succès.",
-          commandeId,
-          totalProduits,
-          fraisLivraison,
-          totalCommande,
-          statut: "Nouvelle"
-        }, 201);
+  success: true,
+  message: "Commande enregistrée. Frais de livraison à confirmer par le restaurant.",
+  commandeId,
+  totalProduits,
+  fraisLivraison,
+  totalCommande,
+  livraisonAConfirmer: true,
+  statut: "Nouvelle"
+}, 201);
       }
 
       // 5. ROUTE INTROUVABLE
