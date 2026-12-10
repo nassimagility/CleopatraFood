@@ -79,7 +79,10 @@ th{color:#777;font-size:12px}
         <h2 style="margin:0">Tableau de bord</h2>
         <small>Gestion des commandes en temps réel sur demande</small>
       </div>
-      <button id="refresh">Actualiser</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+  <button id="soundToggle" class="secondary">Activer le son</button>
+  <button id="refresh">Actualiser</button>
+</div>
     </div>
 
     <div class="stats">
