@@ -300,12 +300,24 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
     document.getElementById("dashboard").classList.remove("hidden");
     document.getElementById("logout").classList.remove("hidden");
 
+        knownOrderIds = null;
     await loadOrders();
+
+    // Éviter plusieurs actualisations simultanées
+    if (pollingTimer) {
+      clearInterval(pollingTimer);
+    }
+
+    pollingTimer = setInterval(() => {
+      if (adminToken) {
+        loadOrders();
+      }
+    }, 15000);
+
   } catch (error) {
     message("loginMessage", error.message, "error");
   }
 });
-
 function logout() {
   adminToken = "";
   selectedOrderId = null;
