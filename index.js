@@ -285,20 +285,28 @@ const notesCommande = [
         const clientId = clientResult.meta.last_row_id;
 
         // Enregistrer la commande.
-        const commandeResult = await env.DB.prepare(`
-          INSERT INTO Commandes
-          (ClientId, TotalProduits, FraisLivraison, TotalCommande, Statut, Notes)
-          VALUES (?, ?, ?, ?, 'Nouvelle', ?)
-        `).bind(
-          clientId,
-          totalProduits,
-          fraisLivraison,
-          totalCommande,
-          notes
-        ).run();
+const commandeResult = await env.DB.prepare(`
+  INSERT INTO Commandes
+  (
+    ClientId,
+    TotalProduits,
+    FraisLivraison,
+    TotalCommande,
+    Statut,
+    Notes,
+    LivraisonAConfirmer
+  )
+  VALUES (?, ?, ?, ?, 'Nouvelle', ?, ?)
+`).bind(
+  clientId,
+  totalProduits,
+  fraisLivraison,
+  totalCommande,
+  notesCommande,
+  1
+).run();
 
-        const commandeId = commandeResult.meta.last_row_id;
-
+const commandeId = commandeResult.meta.last_row_id;
         // Enregistrer les détails de la commande.
         const detailStatements = lignes.map(ligne =>
           env.DB.prepare(`
