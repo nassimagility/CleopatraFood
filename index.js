@@ -180,6 +180,54 @@ th{color:#777;font-size:12px}
 </main>
 
 <script>
+// ==================================
+// NOTIFICATION SONORE
+// ==================================
+
+let sonActive = false;
+let audioContext = null;
+
+function jouerSon() {
+  if (!sonActive || !audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = 880;
+
+  gain.gain.setValueAtTime(0.25, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + 0.5
+  );
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.5);
+}
+
+document.getElementById("soundToggle").addEventListener("click", async () => {
+  try {
+    audioContext = audioContext || new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    await audioContext.resume();
+
+    sonActive = true;
+
+    const bouton = document.getElementById("soundToggle");
+    bouton.textContent = "Son activé ✓";
+    bouton.style.background = "#198754";
+
+    jouerSon();
+  } catch (error) {
+    alert("Impossible d'activer le son dans ce navigateur.");
+  }
+});
 let adminToken = "";
 let selectedOrderId = null;
 let currentOrder = null;
